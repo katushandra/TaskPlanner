@@ -1,0 +1,132 @@
+﻿@model IEnumerable<TaskPlanner.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "Список задач";
+}
+
+<div class="create-task-container">
+    <h2 class="mb-3">🎯 Управляйте своими задачами эффективно</h2>
+    <a asp-action="Create" class="btn btn-purple btn-lg px-4">
+        ✨ Создать новую задачу
+    </a>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-3">🔍 Сортировка задач</h5>
+        <div class="btn-group" role="group">
+            <a asp-action="Index" asp-route-sortBy="CreatedDate" class="btn btn-pastel-secondary btn-sm">
+                📅 По дате создания
+            </a>
+            <a asp-action="Index" asp-route-sortBy="DueDate" class="btn btn-pastel-secondary btn-sm">
+                ⏰ По сроку выполнения
+            </a>
+            <a asp-action="Index" asp-route-sortBy="Title" class="btn btn-pastel-secondary btn-sm">
+                🔤 По названию
+            </a>
+            <a asp-action="Index" asp-route-sortBy="IsCompleted" class="btn btn-pastel-secondary btn-sm">
+                📊 По статусу
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>📋 Название</th>
+                        <th>📝 Описание</th>
+                        <th>⏰ Срок выполнения</th>
+                        <th>📅 Дата создания</th>
+                        <th>📊 Статус</th>
+                        <th>⚡ Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="@(item.IsCompleted ? "table-success" : "") align-middle">
+                            <td class="fw-bold">@Html.DisplayFor(modelItem => item.Title)</td>
+                            <td>
+                                @if (string.IsNullOrEmpty(item.Description))
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">@Html.DisplayFor(modelItem => item.Description)</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="badge @(item.DueDate < DateTime.Now && !item.IsCompleted ? "bg-danger" : "bg-light text-dark")">
+                                    @Html.DisplayFor(modelItem => item.DueDate)
+                                </span>
+                            </td>
+                            <td class="text-muted small">@Html.DisplayFor(modelItem => item.CreatedDate)</td>
+                            <td>
+                                @if (item.IsCompleted)
+                                {
+                                    <span class="badge bg-success rounded-pill">✅ Выполнена</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning rounded-pill">🔄 В процессе</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-pastel-info btn-sm">
+                                        👁️ Подробности
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-pastel-warning btn-sm">
+                                        ✏️ Редактировать
+                                    </a>
+
+                                    @if (!item.IsCompleted)
+                                    {
+                                        <form asp-action="MarkAsCompleted" method="post" style="display:inline;">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn btn-pastel-success btn-sm">
+                                                ✅ Выполнено
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="MarkAsIncomplete" method="post" style="display:inline;">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn btn-pastel-secondary btn-sm">
+                                                ↩️ Вернуть
+                                            </button>
+                                        </form>
+                                    }
+
+                                    <form asp-action="Delete" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-pastel-danger btn-sm"
+                                                onclick="return confirm('Вы уверены, что хотите удалить эту задачу?')">
+                                            🗑️ Удалить
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <div class="alert alert-info border-0">
+                    <h4 class="alert-heading">📭 Задачи не найдены</h4>
+                    <p class="mb-0">Начните с <a asp-action="Create" class="alert-link fw-bold">создания первой задачи</a>.</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>

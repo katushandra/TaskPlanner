@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Ошибка";
+}
+
+<h1 class="text-danger">Ошибка.</h1>
+<h2 class="text-danger">Произошла ошибка при обработке вашего запроса.</h2>
+
+<p>
+    <strong>Request ID:</strong> <code>@ViewContext.HttpContext.TraceIdentifier</code>
+</p>

@@ -1,0 +1,68 @@
+﻿@model TaskPlanner.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Подробности задачи";
+}
+
+<div class="create-task-container">
+    <h2 class="mb-3">👁️ Подробности задачи</h2>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4 text-muted">Название:</dt>
+                    <dd class="col-sm-8 fw-bold fs-5">@Html.DisplayFor(model => model.Title)</dd>
+
+                    <dt class="col-sm-4 text-muted">Описание:</dt>
+                    <dd class="col-sm-8">
+                        @if (string.IsNullOrEmpty(Model.Description))
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                        else
+                        {
+                            @Html.DisplayFor(model => model.Description)
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">Срок выполнения:</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge @(Model.DueDate < DateTime.Now && !Model.IsCompleted ? "bg-danger" : "bg-light text-dark")">
+                            @Html.DisplayFor(model => model.DueDate)
+                        </span>
+                    </dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4 text-muted">Дата создания:</dt>
+                    <dd class="col-sm-8 text-muted">@Html.DisplayFor(model => model.CreatedDate)</dd>
+
+                    <dt class="col-sm-4 text-muted">Статус:</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.IsCompleted)
+                        {
+                            <span class="badge bg-success rounded-pill">✅ Выполнена</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning rounded-pill">🔄 В процессе</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-pastel-warning">
+                ✏️ Редактировать
+            </a>
+            <a asp-action="Index" class="btn btn-pastel-secondary">
+                📋 Назад к списку
+            </a>
+        </div>
+    </div>
+</div>

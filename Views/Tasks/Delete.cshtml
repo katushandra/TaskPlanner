@@ -1,0 +1,81 @@
+﻿@model TaskPlanner.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Удалить задачу";
+}
+
+<div class="create-task-container bg-gradient-danger">
+    <h2 class="mb-3">🗑️ Удалить задачу</h2>
+</div>
+
+<div class="alert alert-warning border-warning shadow-sm">
+    <div class="d-flex">
+        <div class="flex-shrink-0">
+            ⚠️
+        </div>
+        <div class="flex-grow-1 ms-3">
+            <h5 class="alert-heading">Внимание!</h5>
+            Вы уверены, что хотите удалить эту задачу? Это действие нельзя отменить.
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4 text-muted">Название:</dt>
+                    <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.Title)</dd>
+
+                    <dt class="col-sm-4 text-muted">Описание:</dt>
+                    <dd class="col-sm-8">
+                        @if (string.IsNullOrEmpty(Model.Description))
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                        else
+                        {
+                            @Html.DisplayFor(model => model.Description)
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4 text-muted">Срок выполнения:</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.DueDate)</dd>
+
+                    <dt class="col-sm-4 text-muted">Статус:</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.IsCompleted)
+                        {
+                            <span class="badge bg-success rounded-pill">✅ Выполнена</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning rounded-pill">🔄 В процессе</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        <form asp-action="Delete" class="mt-4 pt-3 border-top">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-pastel-danger px-4">
+                🗑️ Удалить
+            </button>
+            <a asp-action="Index" class="btn btn-pastel-secondary px-4">
+                ↩️ Отмена
+            </a>
+        </form>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-danger {
+        background: linear-gradient(135deg, #fecaca, #fca5a5) !important;
+        border-color: #f87171 !important;
+    }
+</style>

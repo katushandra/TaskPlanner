@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TaskPlanner</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TaskPlanner.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/_Layout.cshtml.css" asp-append-version="true" />
+    <style>
+        a.navbar-brand {
+            white-space: normal;
+            text-align: center;
+            word-break: break-all;
+        }
+
+        a {
+            color: #7c3aed;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background-color: #8b5cf6;
+            border-color: #7c3aed;
+        }
+
+        .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+            color: #fff;
+            background-color: #8b5cf6;
+            border-color: #7c3aed;
+        }
+
+        .border-top {
+            border-top: 1px solid #e9d5ff;
+        }
+
+        .border-bottom {
+            border-bottom: 1px solid #e9d5ff;
+        }
+
+        .box-shadow {
+            box-shadow: 0 .25rem .75rem rgba(139, 92, 246, .1);
+        }
+
+        button.accept-policy {
+            font-size: 1rem;
+            line-height: inherit;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            white-space: nowrap;
+            line-height: 60px;
+            background-color: #faf5ff;
+        }
+
+        .nav-link-custom {
+            color: #6b7280 !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            transition: all 0.2s ease;
+        }
+
+            .nav-link-custom:hover {
+                color: #374151 !important;
+                background-color: #f3f4f6;
+            }
+
+            .nav-link-custom.active {
+                color: #7c3aed !important;
+                background-color: #f3f4f6;
+            }
+
+        .navbar-brand-custom {
+            color: #7c3aed !important;
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-right: 2rem;
+        }
+
+        .btn-purple {
+            background-color: #8b5cf6;
+            border-color: #8b5cf6;
+            color: white;
+            transition: all 0.2s ease;
+        }
+
+            .btn-purple:hover {
+                background-color: #7c3aed;
+                border-color: #7c3aed;
+                color: white;
+                transform: translateY(-1px);
+            }
+
+        .btn-pastel-primary {
+            background-color: #a78bfa;
+            border-color: #a78bfa;
+            color: white;
+            transition: all 0.2s ease;
+        }
+
+            .btn-pastel-primary:hover {
+                background-color: #8b5cf6;
+                border-color: #8b5cf6;
+                color: white;
+                transform: translateY(-1px);
+            }
+
+        .btn-pastel-info {
+            background-color: #7dd3fc;
+            border-color: #7dd3fc;
+            color: #0c4a6e;
+            transition: all 0.2s ease;
+        }
+
+            .btn-pastel-info:hover {
+                background-color: #38bdf8;
+                border-color: #38bdf8;
+                color: #0c4a6e;
+                transform: translateY(-1px);
+            }
+
+        .btn-pastel-warning {
+            background-color: #fcd34d;
+            border-color: #fcd34d;
+            color: #78350f;
+            transition: all 0.2s ease;
+        }
+
+            .btn-pastel-warning:hover {
+                background-color: #fbbf24;
+                border-color: #fbbf24;
+                color: #78350f;
+                transform: translateY(-1px);
+            }
+
+        .btn-pastel-success {
+            background-color: #86efac;
+            border-color: #86efac;
+            color: #166534;
+            transition: all 0.2s ease;
+        }
+
+            .btn-pastel-success:hover {
+                background-color: #4ade80;
+                border-color: #4ade80;
+                color: #166534;
+                transform: translateY(-1px);
+            }
+
+        .btn-pastel-secondary {
+            background-color: #d1d5db;
+            border-color: #d1d5db;
+            color: #374151;
+            transition: all 0.2s ease;
+        }
+
+            .btn-pastel-secondary:hover {
+                background-color: #9ca3af;
+                border-color: #9ca3af;
+                color: #374151;
+                transform: translateY(-1px);
+            }
+
+        .btn-pastel-danger {
+            background-color: #fca5a5;
+            border-color: #fca5a5;
+            color: #991b1b;
+            transition: all 0.2s ease;
+        }
+
+            .btn-pastel-danger:hover {
+                background-color: #f87171;
+                border-color: #f87171;
+                color: #991b1b;
+                transform: translateY(-1px);
+            }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+
+        .create-task-container {
+            background: linear-gradient(135deg, #e9d5ff, #ddd6fe);
+            padding: 2.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px solid #c4b5fd;
+            box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.1);
+        }
+
+        .navbar-nav-left {
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #faf5ff;
+        }
+
+        .badge.rounded-pill {
+            font-size: 0.75rem;
+            padding: 0.375rem 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand navbar-brand-custom" asp-area="" asp-controller="Tasks" asp-action="Index">📝 Планировщик задач</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-start">
+                    <ul class="navbar-nav navbar-nav-left">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                               asp-controller="Tasks" asp-action="Index">📋 Мои задачи</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom @(ViewContext.RouteData.Values["action"]?.ToString() == "Create" ? "active" : "")"
+                               asp-controller="Tasks" asp-action="Create">✨ Новая задача</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - TaskPlanner
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
